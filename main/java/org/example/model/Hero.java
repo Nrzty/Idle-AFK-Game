@@ -1,5 +1,8 @@
 package org.example.model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Hero {
@@ -9,22 +12,21 @@ public class Hero {
 
     private List<Upgrade> upgrades;
 
-    public Hero(long damage, double damagePerSecond, List<Upgrade> upgrades) {
-        this.damage = damage;
-        this.damagePerSecond = damagePerSecond;
-        this.upgrades = upgrades;
-    }
+    private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
     public Hero(){
-
+        this.upgrades = new ArrayList<>();
     }
 
     public long getDamage() {
         return damage;
     }
 
-    public void setDamage(long damage) {
-        this.damage = damage;
+    public void setDamage(long newDamage) {
+        long oldDamage = this.damage;
+        this.damage = newDamage;
+
+        support.firePropertyChange("damage", oldDamage, newDamage);
     }
 
     public double getDamagePerSecond() {
@@ -41,5 +43,17 @@ public class Hero {
 
     public void setUpgrades(List<Upgrade> upgrades) {
         this.upgrades = upgrades;
+    }
+
+    public void addHeroUpgrade(Upgrade upgrade){
+        this.upgrades.add(upgrade);
+    }
+
+    public void addPropertyChangeListener(PropertyChangeListener pcl) {
+        support.addPropertyChangeListener(pcl);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener pcl) {
+        support.removePropertyChangeListener(pcl);
     }
 }

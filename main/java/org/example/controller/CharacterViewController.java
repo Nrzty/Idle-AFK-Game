@@ -19,24 +19,15 @@ public class CharacterViewController extends MouseAdapter {
         this.heroController = heroController;
     }
 
-    @Override
-    public void mouseMoved(MouseEvent e){
-        boolean mouseEnteredOnCharacterView = isMouseEnteredOnCharacterView(e);
-
-        if (mouseEnteredOnCharacterView) {
-            characterView.setBackground(Color.blue);
-        } else {
-            characterView.setBackground(Color.red);
-        }
-        characterView.repaint();
-    }
-
     private boolean isMouseEnteredOnCharacterView(MouseEvent e) {
+        Component sourceComponent = (Component) e.getSource();
+        int width = sourceComponent.getWidth();
+        int height = sourceComponent.getHeight();
+
         int mouseX = e.getX();
         int mouseY = e.getY();
 
-        boolean mouseEnteredOnCharacterView = (mouseX < MAX_X) && (mouseY < MAX_Y);
-        return mouseEnteredOnCharacterView;
+        return (mouseX >= 0 && mouseX < width) && (mouseY >= 0 && mouseY < height);
     }
 
     @Override

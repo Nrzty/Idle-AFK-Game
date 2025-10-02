@@ -5,12 +5,18 @@ public class Upgrade {
     private String name;
     private double value;
     private double damagePerSecondsIncrease;
+    private int level;
 
-    public Upgrade(String name, double value,  double cookiesPerSecondsIncrease)
+    public Upgrade(String name, double value,  double damagePerSecondsIncrease, int level)
     {
         this.name = name;
         this.value = value;
-        this.damagePerSecondsIncrease = cookiesPerSecondsIncrease;
+        this.damagePerSecondsIncrease = damagePerSecondsIncrease;
+        this.level = level;
+    }
+
+    public Upgrade() {
+
     }
 
     public String getName() {
@@ -29,11 +35,19 @@ public class Upgrade {
         this.value = value;
     }
 
-    public double getCookiesPerSecondsIncrease() {
+    public double getDamagePerSecondsIncrease() {
         return damagePerSecondsIncrease;
     }
 
-    public void setCookiesPerSecondsIncrease(double cookiesPerSecondsIncrease) {
-        this.damagePerSecondsIncrease = cookiesPerSecondsIncrease;
+    public void setDamagePerSecondsIncrease(double damagePerSecondsIncrease) {
+        this.damagePerSecondsIncrease = damagePerSecondsIncrease;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
     }
 }

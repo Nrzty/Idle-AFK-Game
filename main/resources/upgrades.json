@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Teste 1",
+    "value": 1,
+    "level": 0,
+    "damagePerSecondsIncrease": 2.0
+  },
+  {
+    "name": "Teste 2",
+    "value": 1,
+    "level": 0,
+    "damagePerSecondsIncrease": 2.0
+  }
+]
